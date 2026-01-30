@@ -80,6 +80,7 @@ const second = () => value.current[1];
       .thumb-layer {
         position: absolute;
         inset: 0;
+        pointer-events: none;
         z-index: 1;
       }
 
@@ -872,9 +873,9 @@ const onKeydown = (commitFn) => (event) => {
         align-items: center;
         width: 300px;
         height: 20px;
-        margin: 0;
+        margin: 2rem auto;
       }
-
+      
       .ember-primitives__slider__track {
         position: relative;
         flex: 1;
@@ -883,17 +884,23 @@ const onKeydown = (commitFn) => (event) => {
         border-radius: 2px;
         overflow: visible;
       }
-
+      
       .ember-primitives__slider__range {
         position: absolute;
         height: 100%;
         background: #1a73e8;
         border-radius: 2px;
       }
-
+      
       .thumb-layer {
         position: absolute;
+        pointer-events: none;
         inset: 0;
+        z-index: 1;
+      }
+
+      .thumb-layer.is-active {
+        z-index: 3;
       }
 
       .thumb-layer input[type="range"] {
@@ -906,10 +913,23 @@ const onKeydown = (commitFn) => (event) => {
         height: 20px;
         margin: 0;
         opacity: 0;
-        appearance: none;
         background: transparent;
         cursor: pointer;
+        appearance: none;
+        /* Multiple full-width range inputs overlap.
+           The active layer is raised via z-index.
+        */
+        pointer-events: none;
+      }
+
+      .thumb-layer input[type="range"]::-webkit-slider-thumb {
         pointer-events: auto;
+        cursor: pointer;
+      }
+
+      .thumb-layer input[type="range"]::-moz-range-thumb {
+        pointer-events: auto;
+        cursor: pointer;
       }
 
       .thumb {
@@ -918,8 +938,8 @@ const onKeydown = (commitFn) => (event) => {
         --thumb-scale: 1;
         transform-origin: 50% 50%;
         transform: translate(-50%, -50%) scale(var(--thumb-scale));
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
         background: #1a73e8;
         border: 2px solid white;
         border-radius: 999px;
@@ -930,7 +950,10 @@ const onKeydown = (commitFn) => (event) => {
 
       .thumb-layer input[type="range"]:hover + .thumb,
       .thumb-layer:hover input[type="range"] + .thumb,
-      .thumb-layer input[type="range"]:focus-visible + .thumb {
+      .thumb-layer input[type="range"]:focus + .thumb,
+      .thumb-layer input[type="range"]:focus-within + .thumb,
+      .thumb-layer input[type="range"]:focus-visible + .thumb,
+      .thumb-layer input[type="range"]:active + .thumb {
         --thumb-scale: 1.45;
       }
 
@@ -938,6 +961,7 @@ const onKeydown = (commitFn) => (event) => {
         outline: 2px solid #1a73e8;
         outline-offset: 2px;
       }
+      
 
       p {
         text-align: center;
